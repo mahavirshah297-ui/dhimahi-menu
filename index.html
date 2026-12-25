@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ધીમહી ગૃહ ઉદ્યોગ | Digital Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#315c3b;--green2:#47764d;--cream:#fff9ec;--gold:#d9a84e;--ink:#263329;--muted:#68756b}
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:var(--ink);font-family:'Noto Sans Gujarati',sans-serif}
+header{background:linear-gradient(120deg,#254b31,#47764d);color:#fff;padding:26px 18px 30px;text-align:center}
+.brand{font-size:clamp(27px,5vw,42px);font-weight:800;letter-spacing:.2px}.tag{margin:8px 0 14px;color:#f8e9c9}
+.contact{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--green);padding:10px 17px;border-radius:999px;text-decoration:none;font-weight:700}
+main{max-width:1100px;margin:auto;padding:20px 14px 110px}.intro{text-align:center;margin:8px 0 20px}.intro h1{font-size:24px;margin:0 0 5px}.intro p{color:var(--muted);margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.tools input{flex:1;min-width:190px;padding:13px 15px;border:1px solid #d9dfd5;border-radius:12px;font:inherit;background:#fff}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{white-space:nowrap;border:1px solid #d8dfd4;background:#fff;color:var(--green);border-radius:999px;padding:9px 14px;font:inherit;cursor:pointer}.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.section{margin:22px 0}.section h2{font-size:21px;margin:0 0 12px;color:var(--green);border-bottom:2px solid #e7dcc2;padding-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}.product{background:#fff;border:1px solid #e7e8df;border-radius:15px;padding:14px;box-shadow:0 3px 12px #243b2410;display:flex;flex-direction:column;gap:8px}.pname{font-weight:700;font-size:16px;line-height:1.55}.meta{color:var(--muted);font-size:13px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:5px}.price{font-size:20px;font-weight:800;color:var(--green)}.add{border:0;background:var(--green2);color:white;border-radius:10px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}.add:active{transform:scale(.97)}.special{background:#fff7e5;border:1px dashed #d9a84e;padding:14px;border-radius:14px;margin:12px 0;color:#6c4c15}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e6dc;padding:12px max(14px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -5px 20px #172b1712}.cartinfo{font-weight:700}.cartinfo small{display:block;color:var(--muted);font-weight:400}.checkout{background:#168344;color:white;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border-radius:12px}
+footer{text-align:center;color:var(--muted);padding:15px;font-size:13px}
+@media(max-width:520px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product{padding:11px}.pname{font-size:14px}.price{font-size:18px}.add{padding:8px 10px;font-size:13px}.cartbar{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ધીમહી ગૃહ ઉદ્યોગ</div>
+  <div class="tag">સ્વાદ પણ, સ્વાસ્થ્ય પણ</div>
+  <a class="contact" href="https://wa.me/918000147822" target="_blank" rel="noopener">☎ 80001 47822 · WhatsApp</a>
+</header>
+<main>
+  <div class="intro"><h1>અમારું પ્રોડક્ટ મેનુ</h1><p>તમારી પસંદગીની વસ્તુ કાર્ટમાં ઉમેરો અને WhatsApp પર ઓર્ડર મોકલો.</p></div>
+  <div class="tools"><input id="search" type="search" placeholder="પ્રોડક્ટ શોધો…"></div>
+  <nav class="chips" id="chips"></nav>
+  <div id="menu"></div>
+  <div class="special">📦 ડિલિવરી માટે WhatsApp પર સંપર્ક કરો: <b>80001 47822</b><br>આયંબિલની દરેક વસ્તુ મળશે.</div>
+</main>
+<div class="cartbar"><div class="cartinfo"><span id="count">0</span> વસ્તુઓ · <span id="total">₹0</span><small id="cartline">તમારો ઓર્ડર અહીં દેખાશે</small></div><button class="checkout" onclick="checkout()">WhatsApp પર ઓર્ડર કરો ↗</button></div>
+<footer>ધીમહી ગૃહ ઉદ્યોગ · મહાવીર હસમુખલાલ શાહ</footer>
+<script>
+const products = [
+['ખાખરા', 'પ્રીમિયમ ઘી સાદા ખાખરા', '500 GM',120],
+['ખાખરા', 'પ્રીમિયમ મસાલા ખાખરા', '500 GM',120],
+['ખાખરા', 'પ્રીમિયમ મેથી ખાખરા', '500 GM',120],
+['ખાખરા', 'પ્રીમિયમ જીરા સાદા ખાખરા', '500 GM',120],
+['ખાખરા', 'પ્રીમિયમ જીરા મરી ખાખરા', '500 GM',140],
+['ખાખરા', 'રાગી ખાખરા', '500 GM',160],
+['ખાખરા', 'મગ ખાખરા', '500 GM',160],
+['ખાખરા', 'મગ દાળ ખાખરા', '500 GM',160],
+['ખાખરા', 'જુવાર સાદા ખાખરા', '500 GM',140],
+['ખાખરા', 'જુવાર મસાલા ખાખરા', '500 GM',160],
+['ખાખરા', 'જવ ખાખરા', '500 GM',160],
+['ખાખરા', 'મકાઈ ખાખરા', '500 GM',160],
+['ખાખરા', 'ચાટ ખાખરા', '500 GM',160],
+['ખાખરા', 'મઠ ખાખરા', '500 GM',160],
+['ખાખરા', 'મઠ દાળ ખાખરા', '500 GM',160],
+['ખાખરા', 'બાજરી મેથી ખાખરા', '500 GM',140],
+['ખાખરા', 'ડાયટ સાદા ખાખરા', '500 GM',110],
+['ખાખરા', 'આચાર મસાલા ખાખરા', '400 GM',100],
+['ખાખરા', 'પિઝા ખાખરા', '250 GM',70],
+['ખાખરા', 'મેન્યુરિયન ખાખરા', '250 GM',70],
+['ખાખરા', 'ચીઝ ખાખરા', '250 GM',70],
+['ખાખરા', 'ચાટ ખાખરા', '250 GM',70],
+['ખાખરા', 'પાની પુરી ખાખરા', '250 GM',70],
+['ખાખરા', 'પેરી પેરી ખાખરા', '250 GM',70],
+['ખાખરા', 'સેજવાન ખાખરા', '250 GM',70],
+['ખાખરા', 'ચોળાફળી ખાખરા', '250 GM',80],
+['ખાખરા', 'દાળિયા ચટણી ખાખરા', '250 GM',80],
+['ખાખરાનો મસાલો', 'સિંગ દાળિયા ચટણી', '100 GM',30],
+['ખાખરાનો મસાલો', 'મેથી મસાલો', '100 GM',30],
+['ખાખરાનો મસાલો', 'જીરાળું', '100 GM',30],
+['નાસ્તો', 'થેપલા', '500 GM',130],
+['નાસ્તો', 'ખાખરા પાપડ ચેવડો', '500 GM',140],
+['નાસ્તો', 'ઘઉં ની મસાલા પુરી', '250 GM',70],
+['નાસ્તો', 'ઘઉં ની ફરસી પુરી', '250 GM',70],
+['વડી', 'ચોળાના વડા', '250 GM',60],
+['વડી', 'મગ વડી', '250 GM',60],
+['વડી', 'ગેસ (ચોખા) વડી', '250 GM',70],
+['પાપડ', 'મૂંગ ડબલ મરી પાપડ', '500 GM',130],
+['પાપડ', 'મૂંગ સિંગલ મરી પાપડ', '500 GM',120],
+['પાપડ', 'અડદ ડબલ મરી પાપડ', '500 GM',110],
+['પાપડ', 'અડદ સિંગલ મરી પાપડ', '500 GM',100],
+['પાપડ', 'ચણા પાપડ', '400 GM',130],
+['સેવ / સારેવડા / ખીચિયા', 'ચોખા ની ગૂંચડા સેવ', '500 GM',70],
+['સેવ / સારેવડા / ખીચિયા', 'ચોખા ની સળી વાળી સેવ', '500 GM',60],
+['સેવ / સારેવડા / ખીચિયા', 'ઘઉં ની સેવ', '500 GM',80],
+['સેવ / સારેવડા / ખીચિયા', 'ચોખાના સારેવડા', '500 GM',70],
+['સેવ / સારેવડા / ખીચિયા', 'ઘઉં ના ખીચિયા', '500 GM',70],
+['સેવ / સારેવડા / ખીચિયા', 'રાગી ના ખીચિયા', '500 GM',80],
+['સેવ / સારેવડા / ખીચિયા', 'મકાઈ ના ખીચિયા', '500 GM',70],
+['સેવ / સારેવડા / ખીચિયા', 'બાજરી ના ખીચિયા', '500 GM',70],
+['તળવા માટે તૈયાર', 'મકાઈ વેફર', '500 GM',100],
+['તળવા માટે તૈયાર', 'મકાઈ નાચોઝ', '500 GM',100],
+['તળવા માટે તૈયાર', 'ટમેટો વેફર', '500 GM',170],
+['અથાણાં', 'કેરી ગળ્યું અથાણું', '500 GM',205],
+['અથાણાં', 'કેરીનું ખાટું અથાણું', '500 GM',205],
+['અથાણાં', 'લીંબુનું ગળ્યું અથાણું', '500 GM',205],
+['અથાણાં', 'લીંબુનું ખાટું અથાણું', '500 GM',205],
+['અથાણાં', 'મરચાંનું અથાણું', '200 GM',40],
+['અથાણાં', 'છૂંદો', '500 GM',220],
+['અથાણાં', 'કેરડા', '500 GM',220],
+['અથાણાં', 'મિશ્ર અથાણું', '500 GM',220],
+['શિયાળુ સ્પેશિયલ', 'ડ્રાય ફ્રૂટ ખજૂર પાક', '500 GM',400],
+['દિવાળી સ્પેશિયલ', 'મઠિયા', '500 GM',120],
+['દિવાળી સ્પેશિયલ', 'ચોરાફળી', '500 GM',120]
+];
+const cart = {};
+let active = 'બધા';
+const categories = ['બધા', ...new Set(products.map(p=>p[0]))];
+const chips=document.getElementById('chips'), menu=document.getElementById('menu'), search=document.getElementById('search');
+function render(){
+  chips.innerHTML=categories.map(c=>`<button class="chip ${active===c?'active':''}" onclick="choose('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+  const q=search.value.trim().toLowerCase();
+  const filtered=products.map((p,i)=>({...{p,i}})).filter(x=>(active==='બધા'||x.p[0]===active)&&(!q||x.p[1].toLowerCase().includes(q)));
+  const groups={}; filtered.forEach(x=>(groups[x.p[0]]??=[]).push(x));
+  menu.innerHTML=Object.keys(groups).length?Object.entries(groups).map(([cat,items])=>`<section class="section"><h2>${cat}</h2><div class="products">${items.map(({p,i})=>`<article class="product"><div class="pname">${p[1]}</div><div class="meta">${p[2]}</div><div class="price-row"><span class="price">₹${p[3]}</span><button class="add" onclick="add(${i})">+ ઉમેરો</button></div></article>`).join('')}</div></section>`).join(''):'<div class="empty">કોઈ પ્રોડક્ટ મળી નથી.</div>';
+}
+function choose(c){active=c;render()}
+function add(i){cart[i]=(cart[i]||0)+1;updateCart()}
+function updateCart(){let n=0,t=0,lines=[];Object.entries(cart).forEach(([i,q])=>{n+=q;t+=q*products[i][3];lines.push(products[i][1]+' × '+q)});document.getElementById('count').textContent=n;document.getElementById('total').textContent='₹'+t;document.getElementById('cartline').textContent=lines.length?lines.join(', '):'તમારો ઓર્ડર અહીં દેખાશે'}
+function checkout(){const ids=Object.keys(cart);if(!ids.length){alert('કૃપા કરીને પહેલા પ્રોડક્ટ ઉમેરો.');return}let total=0;const lines=ids.map(i=>{const p=products[i],q=cart[i];total+=p[3]*q;return `${p[1]} (${p[2]}) × ${q} = ₹${p[3]*q}`});const msg='નમસ્તે, મારે ધીમહી ગૃહ ઉદ્યોગમાંથી આ ઓર્ડર આપવો છે:%0A%0A'+encodeURIComponent(lines.join('\n'))+'%0A%0Aકુલ: ₹'+total;window.open('https://wa.me/918000147822?text='+msg,'_blank')}
+search.addEventListener('input',render);render();updateCart();
+</script>
+</body>
+</html>
